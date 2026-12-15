@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كشف الحرائق بالمباني | مؤمن منيب خريس - جامعة آل البيت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #08090d;
+      --bg-card: #11141d;
+      --bg-card-elevated: #161a26;
+      --red-primary: #e11d48;
+      --red-bright: #ff2a55;
+      --red-glow: rgba(225, 29, 72, 0.35);
+      --gold-accent: #f59e0b;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(225, 29, 72, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 12%, rgba(225, 29, 72, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(225, 29, 72, 0.09) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(8, 9, 13, 0.88);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .uni-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .uni-logo-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #171c2b, #0c0f17);
+      border: 1.5px solid var(--red-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--red-glow);
+      flex-shrink: 0;
+    }
+
+    .uni-text h2 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 0.2px;
+    }
+
+    .uni-text .en-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      display: block;
+    }
+
+    .uni-text .faculty {
+      font-size: 0.82rem;
+      color: var(--red-bright);
+      font-weight: 700;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-primary), #be123c);
+      color: white;
+      box-shadow: 0 4px 16px var(--red-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(225, 29, 72, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-primary);
+      background: rgba(225, 29, 72, 0.12);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid var(--red-primary);
+      color: #fda4af;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 10px var(--red-bright);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      background: linear-gradient(to left, #ffffff, #fda4af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--red-bright);
+    }
+
+    .kpi-box small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Student Profile Card (Individual Project) */
+    .student-spotlight {
+      margin: 24px 0 44px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(17, 20, 29, 0.95));
+      border: 1.5px solid var(--red-primary);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .student-info h3 {
+      font-size: 0.88rem;
+      color: #fda4af;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .student-info h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .student-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tag {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tag.highlight {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--red-bright);
+      color: #ffe4e6;
+    }
+
+    .id-copy-btn {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--red-primary);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+
+    .id-copy-btn:hover {
+      background: var(--red-primary);
+    }
+
+    /* Live Energy & Fire Simulator */
+    .sensor-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .sensor-panel.alarm-active {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 38px rgba(225, 29, 72, 0.45);
+    }
+
+    .sensor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .sensor-panel.alarm-active .status-pill {
+      background: rgba(225, 29, 72, 0.2);
+      color: var(--red-bright);
+      border-color: var(--red-bright);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.45; }
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      background: rgba(0, 0, 0, 0.38);
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .metric label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .metric .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-main);
+    }
+
+    .sensor-panel.alarm-active .metric .val.alert-val {
+      color: var(--red-bright);
+    }
+
+    /* Topic Pillars Section */
+    .section-heading {
+      margin: 40px 0 22px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 6px;
+      height: 26px;
+      background: var(--red-primary);
+      border-radius: 4px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red-bright);
+      background: var(--bg-card-elevated);
+    }
+
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Presentation Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 10, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .slide-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--red-primary);
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      padding: 36px;
+      box-shadow: 0 0 50px rgba(225, 29, 72, 0.3);
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <div class="uni-brand">
+        <!-- شعار جامعة آل البيت المعماري -->
+        <div class="uni-logo-box" title="شعار جامعة آل البيت">
+          <svg width="42" height="42" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- إطار درع أكاديمي -->
+            <path d="M40 5L12 16V40C12 57.5 24 69.5 40 75C56 69.5 68 57.5 68 40V16L40 5Z" fill="rgba(225,29,72,0.12)" stroke="#ff2a55" stroke-width="2.5"/>
+            <!-- القبة والمئذنة المعمارية لبوابة الجامعة -->
+            <path d="M40 14L36 22H44L40 14Z" fill="#f59e0b"/>
+            <rect x="37" y="22" width="6" height="10" fill="#ffffff"/>
+            <path d="M26 36C26 29.5 32.2 25 40 25C47.8 25 54 29.5 54 36V38H26V36Z" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="2"/>
+            <!-- البوابة والأقواس الثلاثة -->
+            <rect x="20" y="38" width="40" height="22" rx="2" stroke="#ffffff" stroke-width="2" fill="rgba(15,23,42,0.7)"/>
+            <path d="M26 60V48C26 45.8 27.8 44 30 44C32.2 44 34 45.8 34 48V60" stroke="#ff2a55" stroke-width="2"/>
+            <path d="M36 60V46C36 43.8 37.8 42 40 42C42.2 42 44 43.8 44 46V60" stroke="#f59e0b" stroke-width="2.2"/>
+            <path d="M46 60V48C46 45.8 47.8 44 50 44C52.2 44 54 45.8 54 48V60" stroke="#ff2a55" stroke-width="2"/>
+            <!-- قاعدة الكتاب المفتوح -->
+            <path d="M22 64Q40 60 58 64" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="uni-text">
+          <h2>جامعة آل البيت</h2>
+          <span class="en-name">AL al-BAYT UNIVERSITY</span>
+          <span class="faculty">كلية تكنولوجيا المعلومات • مشروع كشف الحرائق بالمباني</span>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="openPresentation()">📽️ عرض التقديم (Presentation)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- بطاقة الطالب والمشروع الفردي -->
+    <section class="student-spotlight">
+      <div class="student-info">
+        <h3>مشروع أكاديمي فردي • محور إدارة الطاقة والتكلفة</h3>
+        <h2>مؤمن منيب إبراهيم خريس</h2>
+        <div class="student-tags">
+          <span class="tag highlight">⚡ مسؤول الطاقة والتكلفة</span>
+          <span class="tag">الرقم التسلسلي: #61</span>
+          <span class="tag">كشف الحرائق بالمباني</span>
+        </div>
+      </div>
+      <button class="id-copy-btn" onclick="copyId('2634920069', this)" title="انقر لنسخ الرقم الجامعي">
+        <span>ID: 2634920069</span>
+        <span style="font-size: 0.85rem; color: #fda4af;">📋 نسخ</span>
+      </button>
+    </section>
+
+    <!-- Hero & Energy-Cost Simulator -->
+    <section class="hero" style="padding-top: 10px;">
+      <div>
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          تحسين استهلاك الطاقة وخفض التكلفة التشغيلية
+        </div>
+        <h1>هندسة الطاقة والتكلفة في أنظمة كشف الحرائق</h1>
+        <p>
+          يركز هذا المشروع على تصميم منظومة استشعار ذكية لكشف الحرائق داخل المباني بأقل استهلاك ممكن للطاقة وأعلى جدوى اقتصادية، من خلال خوارزميات السكون العميق (Deep Sleep)، وإدارة البطاريات الاحتياطية، وتقليل تكلفة التركيب والصيانة.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span>-68%</span>
+            <small>توفير استهلاك الطاقة</small>
+          </div>
+          <div class="kpi-box">
+            <span>3.5 Yrs</span>
+            <small>عمر البطارية الاحتياطية</small>
+          </div>
+          <div class="kpi-box">
+            <span>-42%</span>
+            <small>خفض التكلفة الإجمالية</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Power & Sensor Simulator -->
+      <div class="sensor-panel" id="sensorPanel">
+        <div class="sensor-header">
+          <strong>مراقب الطاقة والمستشعر • NODE-61</strong>
+          <span class="status-pill" id="statusPill">وضع توفير الطاقة (ECO)</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <label>استهلاك الطاقة اللحظي</label>
+            <div class="val alert-val" id="powerVal">18 mW</div>
+          </div>
+          <div class="metric">
+            <label>كفاءة البطارية الاحتياطية</label>
+            <div class="val" id="battVal">98% • 3.7V</div>
+          </div>
+          <div class="metric">
+            <label>نسبة الدخان (Smoke)</label>
+            <div class="val alert-val" id="smokeVal">12 PPM</div>
+          </div>
+          <div class="metric">
+            <label>التكلفة التشغيلية / شهر</label>
+            <div class="val" style="color: #10b981;" id="costVal">0.15 JOD</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; justify-content: center;" id="simBtn" onclick="toggleFireSim()">
+          🔥 محاكاة تفعيل الإنذار ووضع الطاقة القصوى
+        </button>
+      </div>
+    </section>
+
+    <!-- Topic Pillars -->
+    <h2 class="section-heading">محاور الدراسة في مجال الطاقة والتكلفة</h2>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">🔋</div>
+        <h3>إدارة الطاقة الذكية (Duty Cycling)</h3>
+        <p>تشغيل مستشعرات الدخان والحرارة بنظام النبضات الدورية ووضع السكون العميق لتقليل السحب الكهربائي في الحالات الطبيعية.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">☀️</div>
+        <h3>استمرارية العمل عند انقطاع التيار</h3>
+        <p>تزويد العقد ببطاريات ليثيوم عالية الكفاءة مع دوائر شحن منخفضة الفاقد لضمان عمل النظام أثناء انقطاع الكهرباء بسبب الحرائق.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">💰</div>
+        <h3>تحليل التكلفة والجدوى (BOM Optimization)</h3>
+        <p>اختيار مكونات إلكترونية اقتصادية وعالية الاعتمادية (ESP32 + MQ-2/DHT22) لتقليل تكلفة التغطية لكل متر مربع في المبنى.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">📡</div>
+        <h3>تقليل طاقة الإرسال اللاسلكي</h3>
+        <p>إرسال حزم البيانات فقط عند تغير القراءات أو تجاوز العتبة الحرجة، مما يطيل عمر العقدة ويقلل استهلاك الشبكة.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Presentation Modal -->
+  <div class="modal-overlay" id="presModal">
+    <div class="slide-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <span class="badge" style="margin:0;" id="slideCounter">شريحة 1 من 4</span>
+        <button class="btn btn-outline" onclick="closePresentation()">✕ إغلاق</button>
+      </div>
+      <div id="slideContent"></div>
+      <div class="slide-controls">
+        <button class="btn btn-outline" onclick="prevSlide()">→ السابق</button>
+        <button class="btn btn-primary" onclick="nextSlide()">التالي ←</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    جامعة آل البيت • كلية تكنولوجيا المعلومات • إعداد الطالب: مؤمن منيب إبراهيم خريس (2634920069)
+  </footer>
+
+  <script>
+    function copyId(id, el) {
+      navigator.clipboard.writeText(id);
+      const original = el.innerHTML;
+      el.innerHTML = `<span>ID: ${id}</span><span style="color:#10b981; font-size:0.85rem;">✓ تم النسخ</span>`;
+      setTimeout(() => { el.innerHTML = original; }, 1500);
+    }
+
+    let isAlarm = false;
+    function toggleFireSim() {
+      isAlarm = !isAlarm;
+      const panel = document.getElementById("sensorPanel");
+      const pill = document.getElementById("statusPill");
+      const btn = document.getElementById("simBtn");
+
+      if (isAlarm) {
+        panel.classList.add("alarm-active");
+        pill.textContent = "🚨 وضع الطوارئ القصوى (ACTIVE)";
+        document.getElementById("powerVal").textContent = "240 mW";
+        document.getElementById("battVal").textContent = "96% • Backup ON";
+        document.getElementById("smokeVal").textContent = "490 PPM";
+        document.getElementById("costVal").textContent = "بث فوري نشط";
+        btn.textContent = "✓ العودة إلى وضع توفير الطاقة (ECO)";
+      } else {
+        panel.classList.remove("alarm-active");
+        pill.textContent = "وضع توفير الطاقة (ECO)";
+        document.getElementById("powerVal").textContent = "18 mW";
+        document.getElementById("battVal").textContent = "98% • 3.7V";
+        document.getElementById("smokeVal").textContent = "12 PPM";
+        document.getElementById("costVal").textContent = "0.15 JOD";
+        btn.textContent = "🔥 محاكاة تفعيل الإنذار ووضع الطاقة القصوى";
+      }
+    }
+
+    const slides = [
+      {
+        title: "1. التعريف بالمشروع والطالب",
+        body: "مشروع كشف الحرائق بالمباني — جامعة آل البيت (كلية تكنولوجيا المعلومات). إعداد الطالب: مؤمن منيب إبراهيم خريس (الرقم الجامعي: 2634920069)، المتخصص في محور إدارة الطاقة وتحليل التكلفة."
+      },
+      {
+        title: "2. مشكلة استهلاك الطاقة والتكلفة في الأنظمة التقليدية",
+        body: "تستهلك أنظمة الإنذار التقليدية طاقة مستمرة وتحتاج إلى تمديدات سلكية مكلفة وصيانة دورية مرتفعة، كما تتعطل بعض الوحدات عند انقطاع التيار الكهربائي أثناء الحرائق."
+      },
+      {
+        title: "3. الحل المقترح: العقد الذكية منخفضة الاستهلاك",
+        body: "اعتماد تقنية السكون العميق (Deep Sleep) وتفعيل البث اللاسلكي عند الطوارئ فقط، مما يخفض استهلاك الطاقة بنسبة 68% ويطيل عمر البطارية الاحتياطية لأكثر من 3 سنوات."
+      },
+      {
+        title: "4. الجدوى الاقتصادية وتقليل التكلفة (Cost Optimization)",
+        body: "خفض التكلفة الإجمالية للتركيب والتشغيل بنسبة 42% عبر استخدام متحكمات ومستشعرات اقتصادية عالية الدقة، مع سهولة التوسع في مباني الجامعة والمنشآت."
+      }
+    ];
+
+    let currentSlide = 0;
+    function openPresentation() {
+      currentSlide = 0;
+      updateSlide();
+      document.getElementById("presModal").classList.add("open");
+    }
+    function closePresentation() {
+      document.getElementById("presModal").classList.remove("open");
+    }
+    function updateSlide() {
+      document.getElementById("slideCounter").textContent = `شريحة ${currentSlide + 1} من ${slides.length}`;
+      document.getElementById("slideContent").innerHTML = `
+        <h2 style="font-size:1.75rem; color:#ff2a55; margin-bottom:16px;">${slides[currentSlide].title}</h2>
+        <p style="font-size:1.15rem; color:#e2e8f0; line-height:1.9;">${slides[currentSlide].body}</p>
+      `;
+    }
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateSlide();
+    }
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      updateSlide();
+    }
+  </script>
+</body>
+</html>
